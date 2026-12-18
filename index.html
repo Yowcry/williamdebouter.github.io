@@ -1,141 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <base href="/" />
-    <link rel="shortcut icon" type="x-icon" href="/pngs/yowcry.png">
-    <title>William de Bouter</title>
-    <link href="https://fonts.googleapis.com/css?family=Poppins:300,900&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="./main.css" />
-  </head>
-
-  <body>
-    <div id="home"></div>
-    <header>
-      <div class="yowcry">
-        <img src="/pngs/yowcry.png" alt="Yowcry">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="William de Bouter, IT and System Administrator with experience in Microsoft 365, AWS, cloud infrastructure and security.">
+  <title>William de Bouter | IT &amp; Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand">
+        <img src="assets/yowcry-header-small.png" alt="Yowcry logo">
       </div>
-
-      <nav class="main-nav">
-        <ul class="nav__list">
-          <li class="nav__list-item"><a href="/home" class="nav__link">Home</a></li>
-          <li class="nav__list-item"><a href="/about" class="nav__link">About</a></li>
-          <li class="nav__list-item"><a href="/skills" class="nav__link">Skills</a></li>
-        </ul>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/williamdebouter/about">About</a>
+        <a href="/williamdebouter/systems">Expertise</a>
+        <a href="/williamdebouter/platforms">Platforms</a>
       </nav>
     </header>
 
-    <main id="page-content">
-      <section class="home-intro">
-        <div class="welcomez">
-          <span class="text1">WELCOME TO</span>
-          <span class="text2">WILLIAM DE BOUTER</span>
-          <div id="countup" class="hidden">
-            <span class="years">00y</span><span class="days">00d</span><span class="hours">00h</span><span class="minutes">00m</span><span class="seconds">00s</span>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-identity"><span class="status-dot"></span><span class="hero-name">WILLIAM DE BOUTER</span><span class="hero-separator">·</span><span class="hero-role">IT &amp; SYSTEM ADMINISTRATOR</span><span class="eyebrow-location">· THE NETHERLANDS</span></p>
+          <h1 id="hero-title">Making technology<br><span class="headline-muted">work better.</span></h1>
+          <div class="hero-bottom">
+            <p class="hero-intro">I work with cloud services, security and collaboration tools to make everyday IT easier, safer and more reliable for the people who use them.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="https://www.williamdebouter.com/cv/William%20de%20Bouter%20-%20CV.pdf" target="_blank" rel="noreferrer">Download CV</a>
+              <a class="button button-quiet" href="https://www.linkedin.com/in/williamdebouter" target="_blank" rel="noreferrer">Get in touch</a>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Portfolio introduction">
+          <div class="portrait-placeholder">
+            <img class="portrait-image" src="assets/william-portrait.jpg" alt="Portrait of William de Bouter">
+          </div>
+        </aside>
+      </section>
+
+      <section class="section about-section" id="about" aria-labelledby="about-title">
+        <div class="about-label"><p class="eyebrow">01 / A LITTLE ABOUT ME</p></div>
+        <div class="about-content">
+          <h2 id="about-title">Solve the issue.<br><span class="headline-muted">Improve the system.</span></h2>
+          <div class="about-copy">
+            <p>Hello there! Thanks for visiting my portfolio.</p>
+            <p>I'm an IT &amp; System Administrator with experience managing Microsoft 365, AWS and cloud infrastructure, identity and access management, and security tools. I enjoy troubleshooting issues, keeping systems secure and making sure everything runs smoothly. I am always learning and exploring new technologies, including AI to improve performance and efficiency.</p>
           </div>
         </div>
       </section>
-      <div id="about"></div>
-      
-      <div class="home-about">
-        <div class="columns">
-          <div class="col fade-in">
-            <h3>What is my role?</h3>
-            <p>IT & System Administrator.</p>
+
+      <section class="section systems-section" id="systems" aria-labelledby="systems-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / WHAT I DO</p><h2 id="systems-title">The systems<br>behind the work.</h2></div>
+          <p class="section-summary">These are the platforms I work with, from cloud infrastructure and identity management to endpoint security and collaboration tools.</p>
+        </div>
+        <div class="systems-layout">
+          <div class="network-panel">
+            <div class="legend" id="legend" role="group" aria-label="Filter platforms by area"></div>
+            <svg id="systems-map" viewBox="0 0 640 540" role="group" aria-label="Interactive map of platforms I administer">
+              <title>Platforms I administer</title>
+              <desc>Select a platform node to view the related responsibilities.</desc>
+            </svg>
+            <p class="map-hint">SELECT A NODE TO EXPLORE</p>
           </div>
-          <div class="col fade-in">
-            <h3>Where am I located?</h3>
-            <p>The Netherlands.</p>
+          <article class="detail-card" id="detail" aria-live="polite" aria-atomic="true">
+            <p class="detail-kicker">PLATFORM OVERVIEW</p>
+            <div id="detail-content"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section platforms-section" id="platforms" aria-labelledby="platforms-title">
+        <div class="section-heading platforms-heading">
+          <div><p class="eyebrow">03 / THE TOOLKIT</p><h2 id="platforms-title">Platforms &amp;<br>experience.</h2></div>
+          <p class="section-summary">Here are the platforms and tools I work with regularly, along with the experience and responsibilities I have built around them.</p>
+        </div>
+        <div class="platform-list" id="platform-list"></div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-top"><p class="eyebrow">04 / GET IN TOUCH</p></div>
+        <h2 id="contact-title">Have a system<br>to <span>make better?</span></h2>
+        <div class="contact-bottom">
+          <p>Whether it's infrastructure, security or making everyday IT run smoother, let's connect.</p>
+          <div class="contact-actions">
+            <a class="button button-cv" href="https://www.williamdebouter.com/cv/William%20de%20Bouter%20-%20CV.pdf" target="_blank" rel="noreferrer">Download CV</a>
+            <a class="button button-dark" href="https://www.linkedin.com/in/williamdebouter" target="_blank" rel="noreferrer">Get in touch</a>
           </div>
-          <div class="col fade-in">
-            <h3>Which operating system did I use?</h3>
-            <p>Linux, MacOS, and Windows.</p>
-          </div>
         </div>
-        <h2>About me</h2>
-        <p>Hey there! Thanks for your visit to my digital portfolio! Happy to have you here as we delve into my journey as an IT & System Administrator. I have experience in cloud services, security, and collaboration platforms. Known for improving operations, solving technical issues, and keeping systems secure and up to date with hands on management.</p>
-        <p>Im always curious by nature and learning whether its researching new tools, taking courses, or attending community events. I also like using AI tools to speed up workflows and get better results for the team.</p>
-        <p>Here are some of the areas I work with:</p>
-        <div id="skills"></div>
-      </div>
-
-      <div class="home-more-stuff" id="skills">
-        <div class="more-stuff-grid">
-          <img src="/pngs/microsoft.png" alt="Microsoft 365 Logo" class="slide-in from-left" />
-          <p class="slide-in from-right">
-            User & access management, Domain setup, license management. Exchange distribution, mailbox, and email trace. SharePoint permissions & storage cleanup. Teams access controls domain whitelist/blacklist. Microsoft Defender email filtering & anti-malware. Entra ID user management & MFA. Intune BitLocker key recovery & device limit cleanup.
-          </p>
-        </div>
-
-        <div class="more-stuff-grid">
-          <p class="slide-in from-left">
-            User & access management across Jira, Confluence, and Opsgenie. Board and space customization. Jira automation, bulk changes, creating and converting team & company managed boards. Migrating tickets between Jira projects and structuring Confluence spaces.
-          </p>
-          <img src="/pngs/atlassian.png" alt="Atlassian Logo" class="slide-in from-right" />
-        </div>
-
-        <div class="more-stuff-grid">
-          <img src="/pngs/aws.png" alt="AWS Logo" class="slide-in from-left" />
-          <p class="slide-in from-right">
-            IAM user management, Route 53 to Cloudflare DNS, EC2 creation, config, security. Amplify domain with GitHub auto deploy. S3 management and FTP access. EventBridge schedules, Lambda automation. VPC security groups & Elastic IPs. Amazon WorkSpaces. CloudWatch monitoring, CloudTrail activity tracking.
-          </p>
-        </div>
-
-        <div class="more-stuff-grid">
-          <p class="slide-in from-left">
-            User access management, DNS and Name Server management, SSL/TLS configuration (upgrade TLS versions, automatic HTTPS redirection). Workers & Pages integrated with GitHub. Exporting DNS records for domain cleanup/migration.
-          </p>
-          <img src="/pngs/cloudflare.png" alt="Cloudflare Logo" class="slide-in from-right" />
-        </div>
-
-        <div class="more-stuff-grid">
-          <img src="/pngs/cisco.png" alt="Cisco Logo" class="slide-in from-left" />
-          <p class="slide-in from-right">
-            Updating firmware on switches and access points, configuring switch ports, IP address management (Static and DHCP reservations), and monitoring switches health and tracking access point performance via the cisco AP administrator interface.
-          </p>
-        </div>
-
-        <div class="more-stuff-grid">
-          <p class="slide-in from-left">
-            Cortex XDR administration to secure devices by scanning for threats, applying updates, and isolating or removing malicious software via the Endpoint Manager.
-          </p>
-          <img src="/pngs/paloalto.png" alt="Palo Alto Networks Logo" class="slide-in from-right" />
-        </div>
-
-        <div class="more-stuff-grid">
-          <img src="/pngs/github.png" alt="GitHub Logo" class="slide-in from-left" />
-          <p class="slide-in from-right">
-            Repository management (create, change, delete, update visibility, migrate between organizations/teams). Access management for specific repositories with specific permissions for outside collaborations.
-          </p>
-        </div>
-
-        <div class="more-stuff-grid">
-          <p class="slide-in from-left">
-            Managing user permissions per workspace/board. Integrations to sync tickets between Jira and Monday.com using Jira automation as triggers. Security with Office 365 SSO, authentication controls, and IP restrictions.
-          </p>
-          <img src="/pngs/monday.png" alt="Monday.com Logo" class="slide-in from-right" />
-        </div>
-
-        <div class="more-stuff-grid">
-          <img src="/pngs/teamviewer.png" alt="TeamViewer Logo" class="slide-in from-left" />
-          <p class="slide-in from-right">
-            Providing users that required a Premium license from the Management Console and organizing access with user groups, and of course fixing issues with it when working remotely.
-          </p>
-        </div>
-
-        <div class="sosmed">
-          <a href="mailto:williamdebouter@yahoo.com"><img class="sosimg" src="/pngs/email.png" alt="Email"></a>
-          <a href="https://www.linkedin.com/in/williamdebouter"><img class="sosimg" src="/pngs/linkedin.png" alt="LinkedIn"></a>
-          <a href="https://github.com/Yowcry"><img class="sosimg" src="/pngs/githubs.png" alt="GitHub"></a>
-          <a href="https://instagram.com/williamdebouter?igshid=OGQ5ZDc2ODk2ZA=="><img class="sosimg" src="/pngs/insta.png" alt="Instagram"></a>
-          <a href="/cv/William%20de%20Bouter%20-%20CV.pdf" class="btn-download" download>Download CV</a>
-        </div>
-      </div>
+      </section>
     </main>
 
-    <script src="/observers.js"></script>
-    <script src="/countup.js"></script>
-    <script src="/script.js"></script>
-    <script src="/url.js"></script>
-  </body>
+    <footer class="site-footer">
+      <nav class="footer-links" aria-label="Social links">
+        <a href="mailto:williamdebouter@yahoo.com" aria-label="Email William"><img src="assets/footer-email.png" alt=""></a>
+        <a href="https://www.linkedin.com/in/williamdebouter" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="assets/footer-linkedin.png" alt=""></a>
+        <a href="https://github.com/Yowcry" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="assets/footer-github.png" alt=""></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><img src="assets/footer-instagram.png" alt=""></a>
+
+      </nav>
+    </footer>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
+    </svg>
+  </button>
+
+  <script>
+    (() => {
+      const basePath = "/williamdebouter";
+      const routes = { about: "about", systems: "systems", platforms: "platforms" };
+
+      function scrollToSection(id, smooth = true) {
+        const section = document.getElementById(id);
+        if (section) section.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      }
+
+      function sectionFromPath(path) {
+        const slug = path.replace(/\/+$/, "").split("/").pop();
+        return Object.prototype.hasOwnProperty.call(routes, slug) ? routes[slug] : "top";
+      }
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest(".main-nav a");
+        if (!link) return;
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        const slug = url.pathname.replace(/\/+$/, "").split("/").pop();
+        const id = routes[slug] || "top";
+        event.preventDefault();
+        const isLocalPreview =
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1" ||
+          window.location.protocol === "file:";
+
+        // Live Server cannot serve virtual clean routes, so only scroll locally.
+        // On GitHub Pages, update the address bar without a full page reload.
+        if (!isLocalPreview) {
+          const path = id === "top" ? basePath + "/" : basePath + "/" + id;
+          history.pushState({}, "", path);
+        }
+        scrollToSection(id);
+      });
+
+      window.addEventListener("popstate", () => {
+        scrollToSection(sectionFromPath(window.location.pathname), false);
+      });
+
+      const isLocalPreview =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.protocol === "file:";
+
+      if (!isLocalPreview) {
+        const path = window.location.pathname;
+        if (path.startsWith(basePath)) {
+          scrollToSection(sectionFromPath(path), false);
+        }
+      }
+    })();
+  </script>
+</body>
 </html>

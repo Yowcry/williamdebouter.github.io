@@ -1,82 +1,64 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const sectionIds = ['home', 'about', 'skills'];
-
-  const fileToPretty = {
-    'index.html': 'home',
-    'staff.html': 'staff',
-    'hotels.html': 'hotel',
+/* Clean section URLs for GitHub Pages, with a safe local-file preview. */
+(() => {
+  "use strict";
+  const BASE_PATH = "/williamdebouter";
+  const sectionByRoute = {
+    home: "top",
+    about: "about",
+    systems: "systems",
+    platforms: "platforms"
   };
 
-  const { pathname, hash } = window.location;
-
-  function scrollToId(id, smooth = true) {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  function routeFromPath(pathname) {
+    const path = pathname.replace(/\/+$/, "");
+    if (path === BASE_PATH || path === BASE_PATH + "/index.html") return "home";
+    if (!path.startsWith(BASE_PATH + "/")) return null;
+    const route = path.slice(BASE_PATH.length + 1).split("/")[0];
+    return Object.prototype.hasOwnProperty.call(sectionByRoute, route) ? route : null;
   }
 
-  function pathToSection(path) {
-    const seg = path.replace(/\/+$/, '').split('/').filter(Boolean).pop() || 'home';
-    return sectionIds.includes(seg) ? seg : null;
+  function pathForRoute(route) {
+    return route === "home" ? BASE_PATH + "/" : BASE_PATH + "/" + route;
   }
 
-  const initialSection = pathToSection(pathname);
-  if (initialSection) {
-    scrollToId(initialSection, false);
-  } else if (hash && sectionIds.includes(hash.slice(1))) {
+  function scrollToRoute(route, smooth) {
+    const target = document.getElementById(sectionByRoute[route]);
+    if (target) target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }
 
-    const id = hash.slice(1);
-    scrollToId(id, false);
+  document.addEventListener("DOMContentLoaded", () => {
+    const isLocalFile = location.protocol === "file:";
+    const initialRoute = routeFromPath(location.pathname);
 
-    history.replaceState({}, '', '/' + id);
-  } else {
-    const lastSlash = pathname.lastIndexOf('/') + 1;
-    const file = pathname.slice(lastSlash);
-    const pretty = fileToPretty[file];
-    if (pretty) {
-      history.replaceState({}, '', '/' + pretty + (hash || ''));
-      if (hash) scrollToId(hash.slice(1), false);
+    if (initialRoute && initialRoute !== "home") {
+      requestAnimationFrame(() => scrollToRoute(initialRoute, false));
     }
-  }
 
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a.nav__link');
-    if (!a) return;
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(".main-nav a, .brand");
+      if (!link) return;
 
-    const href = a.getAttribute('href') || '';
+      const url = new URL(link.href, location.href);
+      const route = routeFromPath(url.pathname);
+      if (!route) return;
 
+      event.preventDefault();
 
-    if (href.startsWith('/')) {
-      const sec = pathToSection(href);
-      if (sec) {
-        e.preventDefault();                 
-        history.pushState({}, '', '/' + sec);
-        scrollToId(sec);
+      // A file:// URL cannot serve clean routes such as file:///C:/site/about.
+      // During local preview, keep the index.html URL and simply scroll.
+      if (isLocalFile) {
+        scrollToRoute(route, true);
         return;
       }
-    }
 
-    if (href.startsWith('#')) {
-      const id = href.slice(1);
-      if (sectionIds.includes(id)) {
-        e.preventDefault();
-        history.pushState({}, '', '/' + id);
-        scrollToId(id);
-        return;
-      }
-    }
+      if (url.origin !== location.origin) return;
+      history.pushState({ route }, "", pathForRoute(route));
+      scrollToRoute(route, true);
+    });
 
-    if (/\.html(?:#.*)?$/i.test(href)) {
-      e.preventDefault();
-      const url = new URL(href, window.location.href);
-      const pFile = url.pathname.split('/').pop();
-      const mapped = fileToPretty[pFile] || pFile.replace(/\.html$/i, '');
-      history.pushState({}, '', '/' + mapped + (url.hash || ''));
-      if (document.getElementById(mapped)) scrollToId(mapped);
-    }
+    window.addEventListener("popstate", () => {
+      const route = routeFromPath(location.pathname);
+      if (route) scrollToRoute(route, false);
+    });
   });
-
-  window.addEventListener('popstate', () => {
-    const sec = pathToSection(location.pathname);
-    if (sec) scrollToId(sec, false);
-  });
-});
+})();
