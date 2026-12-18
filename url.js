@@ -18,7 +18,7 @@
   }
 
   function pathForRoute(route) {
-    return route === "home" ? BASE_PATH + "/" : BASE_PATH + "/" + route;
+    return route === "home" ? BASE_PATH + "/" : BASE_PATH + "/" + route + "/";
   }
 
   function scrollToRoute(route, smooth) {

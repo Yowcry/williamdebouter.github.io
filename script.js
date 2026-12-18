@@ -264,3 +264,38 @@
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
 })();
+
+
+/* Accessible mobile navigation menu. */
+(() => {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const toggle = header.querySelector(".menu-toggle");
+  const nav = header.querySelector(".main-nav");
+  if (!toggle || !nav) return;
+
+  const closeMenu = () => {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+  };
+
+  toggle.addEventListener("click", () => {
+    const opening = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(opening));
+    toggle.setAttribute("aria-label", opening ? "Close navigation menu" : "Open navigation menu");
+    nav.classList.toggle("is-open", opening);
+  });
+
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMenu();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { closeMenu(); toggle.focus(); }
+  });
+})();
