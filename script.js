@@ -52,7 +52,7 @@
 
     const personalLogo = svgElement("image", {
       class: "hub-logo",
-      href: "assets/yowcry.png",
+      href: "/assets/yowcry.png",
       x: center.x - 26.5,
       y: center.y - 26.5,
       width: 53,
@@ -104,7 +104,7 @@
 
       group.append(svgElement("image", {
         class: "node-logo",
-        href: `assets/${platform.logo}`,
+        href: `/assets/${platform.logo}`,
         x: logoSize.x,
         y: logoSize.y,
         width: logoSize.width,
