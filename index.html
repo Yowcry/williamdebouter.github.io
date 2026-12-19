@@ -24,9 +24,9 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" id="site-navigation" aria-label="Main navigation">
-        <a href="/about">About</a>
-        <a href="/expertise">Expertise</a>
-        <a href="/platforms">Platforms</a>
+        <a href="/about/">About</a>
+        <a href="/expertise/">Expertise</a>
+        <a href="/platforms/">Platforms</a>
       </nav>
     </header>
 
@@ -122,8 +122,7 @@
 
   <script>
     (() => {
-      const basePath = "/williamdebouter";
-      const routes = { about: "about", systems: "systems", platforms: "platforms" };
+      const routes = { about: "about", expertise: "systems", platforms: "platforms" };
 
       function scrollToSection(id, smooth = true) {
         const section = document.getElementById(id);
@@ -151,7 +150,7 @@
         // Live Server cannot serve virtual clean routes, so only scroll locally.
         // On GitHub Pages, update the address bar without a full page reload.
         if (!isLocalPreview) {
-          const path = id === "top" ? basePath + "/" : basePath + "/" + id;
+          const path = id === "top" ? "/" : "/" + slug + "/";
           history.pushState({}, "", path);
         }
         scrollToSection(id);
@@ -168,7 +167,7 @@
 
       if (!isLocalPreview) {
         const path = window.location.pathname;
-        if (path.startsWith(basePath)) {
+        if (path === "/" || path === "/index.html" || Object.prototype.hasOwnProperty.call(routes, path.replace(/\/+$/, "").split("/").pop())) {
           scrollToSection(sectionFromPath(path), false);
         }
       }

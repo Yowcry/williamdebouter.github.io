@@ -1,24 +1,22 @@
-/* Clean section URLs for GitHub Pages, with a safe local-file preview. */
+/* Clean root-domain section URLs, with a safe local-file preview. */
 (() => {
   "use strict";
-  const BASE_PATH = "/williamdebouter";
   const sectionByRoute = {
     home: "top",
     about: "about",
-    systems: "systems",
+    expertise: "systems",
     platforms: "platforms"
   };
 
   function routeFromPath(pathname) {
     const path = pathname.replace(/\/+$/, "");
-    if (path === BASE_PATH || path === BASE_PATH + "/index.html") return "home";
-    if (!path.startsWith(BASE_PATH + "/")) return null;
-    const route = path.slice(BASE_PATH.length + 1).split("/")[0];
+    if (path === "" || path === "/" || path === "/index.html") return "home";
+    const route = path.replace(/^\/+/, "").split("/")[0];
     return Object.prototype.hasOwnProperty.call(sectionByRoute, route) ? route : null;
   }
 
   function pathForRoute(route) {
-    return route === "home" ? BASE_PATH + "/" : BASE_PATH + "/" + route + "/";
+    return route === "home" ? "/" : "/" + route + "/";
   }
 
   function scrollToRoute(route, smooth) {
