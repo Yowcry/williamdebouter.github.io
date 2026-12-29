@@ -1098,3 +1098,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 .site-header .brand:hover img, .site-header .brand:focus img { filter: none; }
 /* The logo stays fully white whether the snow is on or off. */
 .site-header .brand.snow-switch[aria-pressed="false"] img { opacity: 1; }
+
+/* Phones and narrower screens: one item per line, with no dots left hanging. */
+@media (max-width: 1200px) {
+  .hero .hero-identity > span:not(.status-dot) { display: block; margin-inline: 0; padding-inline: 0; }
+  .hero .hero-identity > span.hero-separator { display: none; }
+}
