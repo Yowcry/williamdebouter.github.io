@@ -1077,3 +1077,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
    never moves catches the pointer, so the edge can't flicker. */
 .node .node-disc { stroke-width: 1.5; }
 .node .node-ring { pointer-events: all; }
+
+/* Gap under the 03 / 04 divider, equal to the space above the line. */
+.contact-section { margin-top: 2.5rem; }
+@media (max-width: 900px) { .contact-section { margin-top: 2rem; } }
+@media (max-width: 600px) { .contact-section { margin-top: 1.5rem; } }
+
+/* Header logo: white, turning button green on mouse hover. The logo file is used
+   as a stencil (mask), so the colour underneath can be set exactly. */
+.site-header .brand img {
+  object-position: -999px 0; filter: none; background-color: #fff;
+  -webkit-mask: url("assets/yowcry-header-small.png") center / contain no-repeat;
+  mask: url("assets/yowcry-header-small.png") center / contain no-repeat;
+  transition: background-color .2s, opacity .2s, transform .2s;
+}
+@media (hover: hover) {
+  .site-header .brand:hover img { background-color: var(--btn); }
+}
+/* Stops the older "always white" filter from covering the green on hover or focus. */
+.site-header .brand:hover img, .site-header .brand:focus img { filter: none; }
+/* The logo stays fully white whether the snow is on or off. */
+.site-header .brand.snow-switch[aria-pressed="false"] img { opacity: 1; }
