@@ -4,10 +4,10 @@
   "use strict";
 
   const categories = {
-    cloud: { label: "Cloud & infrastructure", color: "#c9f06b" },
-    microsoft: { label: "Microsoft & security", color: "#c9f06b" },
-    collaboration: { label: "Collaboration", color: "#c9f06b" },
-    network: { label: "Network & devices", color: "#c9f06b" }
+    cloud: { label: "Cloud & infrastructure", color: "#1f7a4d" },
+    microsoft: { label: "Microsoft & security", color: "#1f7a4d" },
+    collaboration: { label: "Collaboration", color: "#1f7a4d" },
+    network: { label: "Network & devices", color: "#1f7a4d" }
   };
 
   // Platform names and responsibilities are based on the supplied portfolio.
@@ -82,7 +82,7 @@
         cy: point.y,
         r: 42,
         fill: "none",
-        stroke: "#c9f06b",
+        stroke: "#1f7a4d",
         "stroke-width": 1.5
       }));
 
@@ -90,21 +90,19 @@
         class: "node-disc",
         cx: point.x,
         cy: point.y,
-        r: 31,
-        fill: "#25292d",
-        stroke: "#f4f3ef",
-        "stroke-width": 1.5
+        r: 33,
+        fill: "#f6f5f8",
+        stroke: "rgba(255,255,255,.25)",
+        "stroke-width": 5
       }));
 
-      const logoSize = platform.logo === "cloudflare.png"
-        ? { x: point.x - 27, y: point.y - 14, width: 54, height: 28 }
-        : platform.logo === "githubs.png"
-          ? { x: point.x - 21, y: point.y - 24, width: 42, height: 48 }
-          : { x: point.x - 25, y: point.y - 22, width: 50, height: 44 };
+      // Symbol-only marks: the name is already written under each circle.
+      const box = platform.logo === "cisco.png" || platform.logo === "aws.png" ? 44 : 38;
+      const logoSize = { x: point.x - box / 2, y: point.y - box / 2, width: box, height: box };
 
       group.append(svgElement("image", {
         class: "node-logo",
-        href: `/assets/${platform.logo}`,
+        href: `/assets/marks/${platform.logo}`,
         x: logoSize.x,
         y: logoSize.y,
         width: logoSize.width,
@@ -153,6 +151,10 @@
       const selected = nodeIndex === index;
       node.classList.toggle("selected", selected);
       node.setAttribute("aria-pressed", String(selected));
+    });
+
+    map.querySelectorAll(".wire").forEach((wire, wireIndex) => {
+      wire.classList.toggle("active", wireIndex === index);
     });
 
     detail.replaceChildren();

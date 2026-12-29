@@ -16,7 +16,7 @@
   document.body.append(canvas);
   const ctx = canvas.getContext("2d");
 
-  let parts = [], w, h, flakes = [], pile = [], balls = [], held = null, last = performance.now();
+  let on = true, raf = 0, parts = [], w, h, flakes = [], pile = [], balls = [], held = null, last = performance.now();
   const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
 
   const newFlake = (y) => {
@@ -85,7 +85,7 @@
   window.addEventListener("pointerdown", (e) => {
     move(e);
     const x = e.clientX, y = e.clientY;
-    if (e.button !== 0 || isControl(e.target) || !onPile(x, y)) return;
+    if (!on || e.button !== 0 || isControl(e.target) || !onPile(x, y)) return;
     e.preventDefault();
     held = ballAt(x, y);
     if (held) balls.splice(balls.indexOf(held), 1);
@@ -95,7 +95,7 @@
   // On phones, stop the page scrolling only when the touch starts on the pile.
   window.addEventListener("touchstart", (e) => {
     const t = e.touches[0];
-    if (!isControl(e.target) && onPile(t.clientX, t.clientY)) e.preventDefault();
+    if (on && !isControl(e.target) && onPile(t.clientX, t.clientY)) e.preventDefault();
   }, { passive: false });
 
   const release = () => {
@@ -150,7 +150,7 @@
   }
 
   window.addEventListener("dblclick", (e) => {
-    const b = ballAt(e.clientX, e.clientY);
+    const b = on && ballAt(e.clientX, e.clientY);
     if (b) smash(b);
   });
 
@@ -410,10 +410,40 @@
     snowmen(now);
     if (held) drawBall(held);
     mouse.vx *= 0.8; mouse.vy *= 0.8;
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
+  }
+
+  // The header logo switches every snow effect on or off; the choice is remembered.
+  const logo = document.querySelector(".site-header .brand");
+  function setSnow(value) {
+    on = value;
+    cancelAnimationFrame(raf);
+    canvas.style.display = on ? "" : "none";
+    held = null;
+    document.documentElement.style.cursor = "";
+    if (logo) {
+      logo.setAttribute("aria-pressed", String(on));
+      logo.title = on ? "Turn snow off" : "Turn snow on";
+    }
+    if (on) { resize(); last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function flip(event) {
+    event.preventDefault();
+    setSnow(!on);
+    try { localStorage.setItem("snow", on ? "on" : "off"); } catch (e) {}
+  }
+  if (logo) {
+    logo.classList.add("snow-switch");
+    logo.setAttribute("role", "button");
+    logo.setAttribute("tabindex", "0");
+    logo.setAttribute("aria-label", "Snow");
+    logo.addEventListener("click", flip);
+    logo.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") flip(e); });
   }
 
   window.addEventListener("resize", resize);
   resize();
-  requestAnimationFrame(frame);
+  let saved;
+  try { saved = localStorage.getItem("snow"); } catch (e) {}
+  setSnow(saved !== "off");
 })();

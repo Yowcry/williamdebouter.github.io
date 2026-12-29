@@ -940,3 +940,140 @@ h1 { max-width: 900px; margin-bottom: 2.8rem; font-size: clamp(4rem, 8.8vw, 8.8r
     transform: translateY(-7px) rotate(-45deg);
   }
 }
+
+
+/* Theme and shapes from the reference design. Layout and content are unchanged. */
+:root {
+  --surface: #09130d; --surface-raised: #0d1b11; --ink: #f6f5f8; --muted: #a6a7b5;
+  --line: rgba(255,255,255,.11); --accent: #c8ff75; --font-display: "Manrope", sans-serif;
+  --card: linear-gradient(145deg, rgba(13,31,19,.92), rgba(6,15,10,.94));
+}
+h1, h2 { font-weight: 800; letter-spacing: -.055em; }
+h1 .headline-muted, h2 .headline-muted {
+  background: linear-gradient(100deg, #fff 5%, #c5ff57 30%, #00ff66 62%, #00c853 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.eyebrow, .about-label .eyebrow, .detail-kicker { color: #9dff00; text-transform: uppercase; letter-spacing: .24em; }
+.status-dot { background: #39ff14; box-shadow: 0 0 15px #39ff14; }
+
+/* Pill buttons */
+.button, .legend button, .tags li, .menu-toggle { border-radius: 100px; }
+.button { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.04); }
+.button:hover { border-color: #a6ff00; }
+.button-primary { border-color: var(--accent); background: var(--accent); color: #15200a; }
+.button-primary:hover { background: #e2ffb5; }
+.button-dark { border-color: var(--accent); background: var(--accent); color: #15200a; }
+.button-dark:hover { background: #e2ffb5; }
+.button-cv { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.04); color: var(--ink); }
+.button-cv:hover { border-color: #a6ff00; background: rgba(166,255,0,.1); }
+.tags li { border-color: rgba(255,255,255,.13); background: rgba(255,255,255,.035); padding-inline: .85rem; }
+
+/* Rounded cards */
+.network-panel, .detail-card { border: 1px solid var(--line); border-radius: 24px; background: var(--card); }
+.platform-list { display: grid; gap: 15px; border: 0; }
+.platform-item { border: 1px solid var(--line); border-radius: 24px; background: var(--card); transition: transform .35s, border-color .35s; }
+.platform-item:hover { transform: translateY(-4px); border-color: rgba(166,255,0,.45); }
+.platform-item summary { padding-inline: 1.5rem; }
+
+/* Glowing contact box */
+.contact-section {
+  position: relative; overflow: hidden; isolation: isolate; color: var(--ink);
+  border: 1px solid rgba(255,255,255,.15); border-radius: 30px;
+  background: linear-gradient(120deg, rgba(4,38,15,.94), rgba(5,20,10,.97) 55%, rgba(4,35,13,.94));
+}
+.contact-section::before {
+  content: ""; position: absolute; z-index: -1; width: 600px; height: 220px; right: -80px; top: -110px;
+  background: linear-gradient(90deg, #00ff66, #00e676, #00a844); filter: blur(80px); opacity: .26;
+  animation: wave 9s ease-in-out infinite alternate;
+}
+@keyframes wave { from { transform: rotate(-12deg); } to { transform: translate(-120px, 80px) rotate(10deg); } }
+.contact-section h2 span { color: #a6ff00; }
+.contact-top, .contact-top .eyebrow { color: #9dff00; }
+.contact-bottom p { color: #c0c0cd; }
+
+
+/* Cut-out portrait: no frame, standing on the bottom edge of the hero. */
+.hero .portrait-placeholder { background: transparent; border: 0; }
+.hero .portrait-image {
+  object-fit: contain; object-position: center bottom; transform: none;
+  -webkit-mask-image: none; mask-image: none;
+}
+@media (min-width: 901px) {
+  .hero .hero-card { width: 46%; }
+  .hero .hero-copy { max-width: 58%; }
+}
+
+/* The header logo doubles as the snow switch. It dims while the snow is off. */
+.site-header .brand.snow-switch { cursor: pointer; }
+.site-header .brand.snow-switch img { transition: opacity .2s, transform .2s; }
+.site-header .brand.snow-switch:hover img { transform: scale(1.08); }
+.site-header .brand.snow-switch[aria-pressed="false"] img { opacity: .45; }
+.site-header .brand.snow-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+/* Platform map: light circles so every logo colour reads clearly. */
+.node-logo { filter: none; }
+.wire { stroke: #5d6b60; }
+.wire.active { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 6; opacity: 1; }
+.node .node-disc, .node:hover .node-disc { transition: transform .2s, stroke .2s, filter .2s; }
+.node:hover .node-disc { transform: scale(1.08); stroke: rgba(200,255,117,.6); }
+.node.selected .node-disc, .node.selected:hover .node-disc {
+  transform: scale(1.12); stroke: var(--accent); filter: drop-shadow(0 0 12px rgba(200,255,117,.55));
+}
+.node .node-logo { transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+.node.selected .node-logo { transform: scale(1.1); }
+.node-label { font-size: 12px; font-weight: 500; }
+.node.selected .node-label { fill: var(--accent); font-weight: 700; }
+
+/* Calmer greens, no glows, one button style. */
+:root { --accent: #7ed6a0; --btn: #1f7a4d; --btn-hover: #27905c; }
+.status-dot, #intro .role::before { display: none; }
+.node.selected .node-disc, .node.selected:hover .node-disc { filter: none; stroke: var(--accent); }
+.eyebrow, .about-label .eyebrow, .detail-kicker, .contact-top, .contact-top .eyebrow, .contact-section h2 span { color: var(--accent); }
+
+/* Main buttons: solid deep green */
+.button-primary, .button-dark, .back-to-top, .skip-link { background: var(--btn); border-color: var(--btn); color: #fff; }
+.button-primary:hover, .button-dark:hover, .back-to-top:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+
+/* Second buttons: quiet outline */
+.button-quiet, .button-cv { background: transparent; border-color: rgba(255,255,255,.24); color: var(--ink); }
+.button-quiet:hover, .button-cv:hover { background: rgba(126,214,160,.12); border-color: var(--accent); }
+
+.legend button[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: #fff; }
+
+/* Second line of each big heading: white fading through three deeper greens. */
+h1 .headline-muted, h2 .headline-muted, .contact-section h2 span.headline-muted {
+  display: inline-block;
+  /* The padding stops letters such as y and ? from being cut off. */
+  padding: 0 .1em .14em 0;
+  margin: 0 -.1em -.14em 0;
+  background: linear-gradient(105deg, #fff 0%, #3fae6a 34%, #23915a 66%, #137a55 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+
+/* One green everywhere: the button green, before, during and after a press. */
+:root { --accent: #1f7a4d; --btn: #1f7a4d; --btn-hover: #27905c; --green-text: #3fae6a; }
+.eyebrow, .about-label .eyebrow, .detail-kicker, .contact-top, .contact-top .eyebrow,
+.platform-item summary:hover .platform-name, .platform-item[open] .platform-name, .platform-toggle,
+.main-nav a:hover { color: var(--green-text); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: var(--green-text); }
+.button:hover, .button-quiet:hover, .button-cv:hover { border-color: var(--btn); }
+.button-quiet:hover, .button-cv:hover { background: rgba(31,122,77,.22); }
+.button:active, .legend button:active, .back-to-top:active { background: #196540; border-color: #196540; color: #fff; }
+.legend button:hover, .platform-item:hover { border-color: var(--btn); }
+.node .node-disc, .node:hover .node-disc { stroke: rgba(255,255,255,.25); }
+.node:hover .node-disc, .node:focus-visible .node-disc,
+.node.selected .node-disc, .node.selected:hover .node-disc { stroke: var(--btn); }
+.node.selected .node-label { fill: #fff; }
+.wire.active { stroke: var(--btn); }
+.contact-section::before { background: var(--btn); }
+
+/* Selected and hovered rings are as thin as the centre circle (1.5),
+   divided by the amount each circle is enlarged. */
+.node:hover .node-disc, .node:focus-visible .node-disc { stroke-width: 1.39; }
+.node.selected .node-disc, .node.selected:hover .node-disc { stroke-width: 1.34; }
+
+/* Steady hover: the ring keeps one thickness, and an invisible circle that
+   never moves catches the pointer, so the edge can't flicker. */
+.node .node-disc { stroke-width: 1.5; }
+.node .node-ring { pointer-events: all; }
