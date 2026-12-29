@@ -50,3 +50,20 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 @keyframes intro-fade { to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) { #intro { display: none; } }
+
+/* Green theme, matching the headings and buttons of the site.
+   The background sits on the full-height stage, so both halves join seamlessly. */
+#intro .stage {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 50%, rgba(31, 122, 77, .28), transparent 70%),
+    linear-gradient(160deg, #07170e 0%, #111214 45%, #111214 60%, #06140c 100%);
+}
+#intro .name { font-weight: 800; letter-spacing: -.06em; }
+#intro .name.second { color: inherit; }
+#intro .name.second i {
+  padding: 0 .08em .1em; margin-bottom: -.1em;
+  background: linear-gradient(105deg, #fff 0%, #3fae6a 34%, #23915a 66%, #137a55 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#intro .role { color: var(--green-text, #3fae6a); letter-spacing: .28em; }
+

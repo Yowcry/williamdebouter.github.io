@@ -12,8 +12,7 @@
   function start() {
     var title =
       '<span class="name"><i>William</i></span>' +
-      '<span class="name second"><i>de Bouter</i></span>' +
-      '<div class="role">IT &amp; System Administrator</div>';
+      '<span class="name second"><i>de Bouter</i></span>';
 
     var intro = document.createElement('div');
     intro.id = 'intro';
