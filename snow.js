@@ -8,7 +8,8 @@
   const PUSH = 90;       // cursor reach in pixels
   const MAX_PILE = 70;   // tallest snow pile in pixels
   const STEP = 6;        // width of one pile column
-  const MAX_BALL = 32;   // biggest snowball radius
+  const MAX_BALL = 22;   // biggest snowball radius
+  const GRIP = 6;        // pixels of lift ignored, so bumps in the snow don't unstick a rolling ball
 
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -57,10 +58,9 @@
     const b = held;
     for (const o of balls) {
       const reach = (b.r + o.r) * 0.9;
-      if (o.thrown || o.y + o.r < floor(x) - b.r * 2 ||
+      if (Math.abs(x - b.x) < 0.5 || o.thrown || o.y + o.r < floor(x) - b.r * 2 ||
           o.x < Math.min(b.x, x) - reach || o.x > Math.max(b.x, x) + reach) continue;
-      if (stacked(o)) { held = null; smash(o); splat(b); return; }
-      x = o.x + (b.x < o.x ? -reach : reach);
+      held = null; smash(o); splat(b); return; // rolled into it: both break
     }
     const moved = Math.min(80, Math.abs(x - b.x));
     if (moved && pile[column(x)] > 6) b.r = Math.min(MAX_BALL, b.r + moved * 0.06);
@@ -91,6 +91,7 @@
     if (held) balls.splice(balls.indexOf(held), 1);
     else held = { x, y: floor(x) - 6, r: 8, vx: 0, vy: 0, seed: Math.random() * 6.28, fresh: true };
     held.gx = held.x - x; held.gy = held.y - y;
+    held.sx = x; held.sy = y; // where the drag started
   });
   // On phones, stop the page scrolling only when the touch starts on the pile.
   window.addEventListener("touchstart", (e) => {
@@ -102,7 +103,7 @@
     if (held) {
       if (held.fresh && held.r < 9) { held = null; return; } // a click without rolling
       held.fresh = false;
-      held.thrown = held.carried && Math.hypot(mouse.vx, mouse.vy) > 24; // a flick throws
+      held.thrown = held.high && Math.hypot(mouse.vx, mouse.vy) > 24; // a flick throws
       held.vx = held.thrown ? mouse.vx * 40 : 0;
       held.vy = held.thrown ? mouse.vy * 40 : 0;
       // Tumble while falling.
@@ -362,12 +363,26 @@
     ctx.fill();
 
     if (held) {
-      const x = mouse.x + held.gx, y = mouse.y + held.gy;
-      held.carried = y < floor(x) - held.r - 25; // dragged up off the snow
+      const x = mouse.x + held.gx;
+      const ground = floor(x) - held.r * 0.8;
+      const lift = ground - (mouse.y + held.gy); // how far the pointer has pulled it up
+      held.carried = lift > GRIP;
+      held.high = lift > 25; // only a ball this high can be thrown
       if (held.carried) {
         held.angle = (held.angle || 0) + (x - held.x) / held.r / 3;
-        held.x = x; held.y = y;
-      } else roll(x);
+        held.x = x; held.y = ground - (lift - GRIP); // rises smoothly from the snow, no jump
+      } else {
+        // Pointer below the snow: move the grip with it, so lifting responds at once.
+        if (lift < 0) held.gy += lift;
+        roll(x);
+      }
+      // Dragged into the side of another ball: both break. Coming from above is
+      // still allowed, so balls can be stacked into a snowman.
+      if (held && held.carried && Math.hypot(mouse.x - held.sx, mouse.y - held.sy) > 8) {
+        const hit = balls.find((o) => !o.thrown && Math.hypot(held.x - o.x, held.y - o.y) < (held.r + o.r) * 0.9 &&
+          o.y - held.y < (held.r + o.r) * 0.45);
+        if (hit) { splat(held); held = null; smash(hit); }
+      }
     }
     balls.sort((a, b) => b.y - a.y); // lowest first, so stacks settle from the bottom
     for (let i = balls.length - 1; i >= 0; i--) {
