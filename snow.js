@@ -1,6 +1,6 @@
 /* Interactive snow. Load with a script tag (src="/snow.js", defer).
    Press on the pile and drag sideways to roll a snowball. Drag up to lift it; let go to drop it,
-   or flick to throw. Two or three stacked make a snowman; a fourth breaks it. */
+   or flick to throw. A ball dropped from height breaks into pieces. Two or three stacked make a snowman; a fourth breaks it. */
 (() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -10,6 +10,7 @@
   const STEP = 6;        // width of one pile column
   const MAX_BALL = 22;   // biggest snowball radius
   const GRIP = 6;        // pixels of lift ignored, so bumps in the snow don't unstick a rolling ball
+  const BREAK_FALL = 90; // a ball falling further than this (pixels) bursts on landing
 
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -101,7 +102,7 @@
 
   const release = () => {
     if (held) {
-      if (held.fresh && held.r < 9) { held = null; return; } // a click without rolling
+      if (held.fresh && held.r < 9 && !held.carried) { held = null; return; } // a click without rolling or lifting
       held.fresh = false;
       held.thrown = held.high && Math.hypot(mouse.vx, mouse.vy) > 24; // a flick throws
       held.vx = held.thrown ? mouse.vx * 40 : 0;
@@ -110,6 +111,7 @@
       held.spin = held.carried ? (held.thrown ? held.vx / held.r / 2 : (Math.random() < 0.5 ? -1 : 1) * 4) : 0;
       held.on = null;
       held.dropped = !!held.carried; // only a lifted ball can be stacked
+      held.dropFrom = held.carried && !held.thrown ? held.y : null; // to measure the fall
       balls.push(held); held = null;
     }
   };
@@ -148,6 +150,41 @@
         size: b.r * (0.2 + Math.random() * 0.25), vx: (Math.random() - 0.5) * 35, vy: Math.random() * 30,
         rot: 0, spin: (Math.random() - 0.5) * 3, seed: Math.random() * 6.28 });
     }
+  }
+
+  // A hard landing: the ball cracks into uneven pieces that tumble apart and merge into the snow.
+  function splash(b) {
+    const { x, y, r } = b;
+    const piece = (px, py, size, push) => parts.push({ kind: "shard", x: px, y: py, size,
+      vx: (px - x) / r * push + (Math.random() - 0.5) * 30, vy: -20 - Math.random() * push,
+      rot: Math.random() * 6.28, spin: (px - x) / r * 5,
+      shape: Array.from({ length: 8 }, () => 0.65 + Math.random() * 0.5) }); // jagged outline
+    for (let i = 0; i < 6; i++) { // big pieces, starting where they sat inside the ball
+      const a = i * 1.047 + Math.random() * 0.5, k = i ? r * 0.55 : 0;
+      piece(x + Math.cos(a) * k, y + Math.sin(a) * k, r * (0.32 + Math.random() * 0.18), 85);
+    }
+    for (let i = 0; i < 22; i++) { // crumbs
+      piece(x + (Math.random() - 0.5) * r * 1.4, y + (Math.random() - 0.3) * r, r * (0.05 + Math.random() * 0.1), 130);
+    }
+  }
+
+  // Pieces tumble, then become part of the pile the moment they touch it.
+  function drawShard(q, dt) {
+    q.vy += 700 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.spin * dt;
+    if (q.vy > 0 && q.y >= floor(q.x) - q.size * 0.55) {
+      addSnow(q.x, q.size * 1.5);
+      return true; // merged
+    }
+    const n = q.shape.length;
+    const shade = ctx.createLinearGradient(q.x, q.y - q.size, q.x, q.y + q.size);
+    shade.addColorStop(0, "#ffffff"); shade.addColorStop(1, "#b7c7de");
+    ctx.fillStyle = shade;
+    ctx.beginPath();
+    q.shape.forEach((k, i) => {
+      const a = q.rot + i / n * 6.283;
+      ctx.lineTo(q.x + Math.cos(a) * q.size * k, q.y + Math.sin(a) * q.size * k);
+    });
+    ctx.closePath(); ctx.fill();
   }
 
   window.addEventListener("dblclick", (e) => {
@@ -254,6 +291,10 @@
   function drawParts(dt) {
     for (let i = parts.length - 1; i >= 0; i--) {
       const q = parts[i], ground = floor(q.x) - 5;
+      if (q.kind === "shard") {
+        if (drawShard(q, dt)) parts.splice(i, 1);
+        continue;
+      }
       if (q.landed) {
         q.depth += 45 * dt; // buried straight away
         q.y = ground + q.depth;
@@ -392,8 +433,9 @@
         b.angle = (b.angle || 0) + b.spin * dt;
         const hit = balls.find((o) => !o.thrown && Math.hypot(b.x - o.x, b.y - o.y) < b.r + o.r);
         if (hit || b.x < b.r || b.x > w - b.r || b.y + b.r >= floor(b.x)) {
+          splash(b);
           if (hit) smash(b, hit);
-          else { balls.splice(balls.indexOf(b), 1); splat(b); }
+          else balls.splice(balls.indexOf(b), 1);
           i = Math.min(i, balls.length);
         }
       }
@@ -412,7 +454,16 @@
       b.vy += 900 * dt; b.y += b.vy * dt;
       if (b.y < rest - 4) b.angle = (b.angle || 0) + (b.spin || 0) * dt;
       // The small margin keeps a resting ball from flickering as the pile shifts under it.
-      if (b.y >= rest - 4) { b.y = rest; b.vy = 0; b.on = support; }
+      if (b.y >= rest - 4) {
+        const hard = b.dropFrom != null && rest - b.dropFrom > BREAK_FALL;
+        b.y = rest; b.vy = 0; b.on = support; b.dropFrom = null;
+        if (hard) {
+          splash(b);
+          if (support) smash(b, support); // takes the ball underneath with it
+          else balls.splice(balls.indexOf(b), 1);
+          break;
+        }
+      }
       // Landing on the far side of a ball knocks both apart.
       if (b.dropped && b.vy > 0) {
         const o = balls.find((o) => o !== b && !o.thrown && b.y < o.y - o.r * 0.5 &&
