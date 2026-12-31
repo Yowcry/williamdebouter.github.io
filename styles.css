@@ -1105,3 +1105,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
   .hero .hero-identity > span:not(.status-dot) { display: block; margin-inline: 0; padding-inline: 0; }
   .hero .hero-identity > span.hero-separator { display: none; }
 }
+
+/* Phones: the hamburger dropdown matches the season menu. */
+@media (max-width: 600px) {
+  .site-header .main-nav { gap: 4px; padding: 8px; border-color: var(--line); border-radius: 18px; background: var(--surface, #0b1610); }
+  .site-header .main-nav a { border-radius: 12px; color: var(--ink); font-weight: 600; }
+  .site-header .main-nav a:hover,
+  .site-header .main-nav a:focus-visible,
+  .site-header .main-nav a:active { background: rgba(31, 122, 77, .3); color: #fff; }
+}
+
+/* Phones: only the logo itself is a button, not the whole header row. */
+@media (max-width: 600px) {
+  .site-header .brand { flex: 0 0 auto; width: auto; }
+
+  /* Hamburger dropdown eases open and closed. */
+  .site-header .main-nav {
+    display: flex !important; opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .25s ease, transform .25s ease, visibility 0s .25s;
+  }
+  .site-header .main-nav.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease; }
+  .site-header .main-nav:not(.is-open) a { visibility: hidden !important; transition: visibility 0s .25s; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .site-header .main-nav, .site-header .main-nav a { transition: none !important; }
+}

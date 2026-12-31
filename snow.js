@@ -366,7 +366,6 @@
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     ctx.clearRect(0, 0, w, h);
-
     for (let i = flakes.length - 1; i >= 0; i--) {
       const f = flakes[i];
       const ox = f.x - mouse.x, oy = f.y - mouse.y, dist = Math.hypot(ox, oy);
@@ -479,37 +478,16 @@
     raf = requestAnimationFrame(frame);
   }
 
-  // The header logo switches every snow effect on or off; the choice is remembered.
-  const logo = document.querySelector(".site-header .brand");
+  // Off until the visitor picks this season in the logo menu (seasons.js).
   function setSnow(value) {
     on = value;
     cancelAnimationFrame(raf);
     canvas.style.display = on ? "" : "none";
     held = null;
     document.documentElement.style.cursor = "";
-    if (logo) {
-      logo.setAttribute("aria-pressed", String(on));
-      logo.title = on ? "Turn snow off" : "Turn snow on";
-    }
     if (on) { resize(); last = performance.now(); raf = requestAnimationFrame(frame); }
   }
-  function flip(event) {
-    event.preventDefault();
-    setSnow(!on);
-    try { localStorage.setItem("snow", on ? "on" : "off"); } catch (e) {}
-  }
-  if (logo) {
-    logo.classList.add("snow-switch");
-    logo.setAttribute("role", "button");
-    logo.setAttribute("tabindex", "0");
-    logo.setAttribute("aria-label", "Snow");
-    logo.addEventListener("click", flip);
-    logo.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") flip(e); });
-  }
-
-  window.addEventListener("resize", resize);
-  resize();
-  let saved;
-  try { saved = localStorage.getItem("snow"); } catch (e) {}
-  setSnow(saved !== "off");
+  window.addEventListener("resize", () => { if (on) resize(); });
+  setSnow(false);
+  (window.seasons = window.seasons || {}).winter = setSnow;
 })();
